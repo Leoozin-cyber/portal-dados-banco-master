@@ -6,5 +6,15 @@ output "aiven_project" {
 
 output "postgres_service" {
   description = "Nome do serviço PostgreSQL"
-  value       = data.aiven_pg.master.service_name
+  value       = aiven_pg.master.service_name
+}
+
+output "postgres_host" {
+  description = "Endereço do servidor PostgreSQL"
+  value       = aiven_pg.master.service_host
+}
+
+output "postgres_port" {
+  description = "Porta do PostgreSQL"
+  value       = aiven_pg.master.service_port
 }
