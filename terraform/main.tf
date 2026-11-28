@@ -7,9 +7,12 @@ resource "aiven_pg" "master" {
   project      = data.aiven_project.master.project
   service_name = var.aiven_service_name
 
-  cloud_name = "digitalocean-fra"
+  cloud_name = "do-fra"
   plan       = "hobbyist"
-  pg_version = "18"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 import {
