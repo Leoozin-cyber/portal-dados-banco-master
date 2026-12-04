@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if erro_db %}
+    <div class="alert alert-erro">{{ erro_db }}</div>
+  {% endif %}
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+    <strong>Total de registros cadastrados: {{ registros|length }}</strong>
+    <form method="post" action="{{ url_for('sincronizar_bcb') }}">
+      <button type="submit" class="btn btn-secondary">Sincronizar Dados Abertos do BCB (Banco Master)</button>
+    </form>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Título do Recurso / Indicador</th>
+        <th>Categoria</th>
+        <th>Valor Ref. (R$ mi / v.)</th>
+        <th>Data Ref.</th>
+        <th>Status</th>
+        <th>Fonte Oficial</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in registros %}
+      <tr>
+        <td>{{ item.titulo }}</td>
+        <td>{{ item.categoria }}</td>
+        <td>{{ "%.2f"|format(item.valor_referencia) }}</td>
+        <td>{{ item.data_referencia }}</td>
+        <td><span class="badge badge-{{ item.status }}">{{ item.status }}</span></td>
+        <td><a href="{{ item.url_origem }}" target="_blank" rel="noopener">Abrir link</a></td>
+        <td class="actions">
+          <a href="{{ url_for('editar', item_id=item.id) }}" class="btn btn-edit">Editar</a>
+          <form method="post" action="{{ url_for('excluir', item_id=item.id) }}" onsubmit="return confirm('Excluir este registro?');">
+            <button type="submit" class="btn btn-danger">Excluir</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="7" style="text-align: center; color: #6b7280;">
+          Nenhum registro encontrado. Clique em "+ Novo Registro" ou em "Sincronizar Dados Abertos do BCB".
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
