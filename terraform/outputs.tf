@@ -24,8 +24,3 @@ output "aiven_db_url" {
   value       = "postgresql://${aiven_pg_user.app_user.username}:${urlencode(aiven_pg_user.app_user.password)}@${aiven_pg.master.service_host}:${aiven_pg.master.service_port}/${aiven_pg_database.app_db.database_name}?sslmode=require"
   sensitive   = true
 }
-output "aiven_db_url" {
-  description = "URI de conexao PostgreSQL para o Render"
-  value       = "postgresql://${aiven_pg_user.app_user.username}:${urlencode(aiven_pg_user.app_user.password)}@${aiven_pg.master.service_host}:${aiven_pg.master.service_port}/${aiven_pg_database.app_db.database_name}?sslmode=require"
-  sensitive   = true
-}
