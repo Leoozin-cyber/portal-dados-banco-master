@@ -1,4 +1,3 @@
-
 data "aiven_project" "master" {
   project = var.aiven_project_name
 }
@@ -6,16 +5,18 @@ data "aiven_project" "master" {
 resource "aiven_pg" "master" {
   project      = data.aiven_project.master.project
   service_name = var.aiven_service_name
-
-  cloud_name = "do-fra"
-  plan       = "hobbyist"
-
-  lifecycle {
-    prevent_destroy = true
-  }
+  cloud_name   = "do-fra"
+  plan         = "hobbyist"
 }
 
-import {
-  to = aiven_pg.master
-  id = "portal-dados-banco-master/equipe-05-pg"
+resource "aiven_pg_database" "app_db" {
+  project       = data.aiven_project.master.project
+  service_name  = aiven_pg.master.service_name
+  database_name = "banco_master_dados_abertos"
+}
+
+resource "aiven_pg_user" "app_user" {
+  project      = data.aiven_project.master.project
+  service_name = aiven_pg.master.service_name
+  username     = "app_master_user"
 }
