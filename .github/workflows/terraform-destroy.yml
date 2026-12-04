@@ -1,0 +1,39 @@
+name: Terraform Destroy (Manual)
+
+on:
+  workflow_dispatch:
+
+env:
+  TF_WORKING_DIR: terraform
+  TF_VAR_aiven_api_token: ${{ secrets.AIVEN_API_TOKEN }}
+  TF_VAR_aiven_project_name: ${{ vars.AIVEN_PROJECT }}
+  TF_VAR_aiven_service_name: equipe-${{ vars.EQUIPE_NUMERO }}-pg
+
+jobs:
+  destroy:
+    name: Destruir Infraestrutura na Aiven
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: ${{ env.TF_WORKING_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform Init (GitLab Remote State)
+        run: |
+          terraform init \
+            -backend-config="address=https://gitlab.com/api/v4/projects/${{ vars.GITLAB_PROJECT_ID }}/terraform/state/prod" \
+            -backend-config="lock_address=https://gitlab.com/api/v4/projects/${{ vars.GITLAB_PROJECT_ID }}/terraform/state/prod/lock" \
+            -backend-config="unlock_address=https://gitlab.com/api/v4/projects/${{ vars.GITLAB_PROJECT_ID }}/terraform/state/prod/lock" \
+            -backend-config="username=${{ vars.GITLAB_USERNAME }}" \
+            -backend-config="password=${{ secrets.GITLAB_TOKEN }}" \
+            -backend-config="lock_method=POST" \
+            -backend-config="unlock_method=DELETE" \
+            -backend-config="retry_wait_min=5"
+
+      - name: Terraform Destroy
+        run: terraform destroy -auto-approve -no-color
