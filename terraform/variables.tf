@@ -1,12 +1,15 @@
+variable "aiven_api_token" {
+  description = "Token de API da Aiven"
+  type        = string
+  sensitive   = true
+}
 
 variable "aiven_project_name" {
   description = "Nome do projeto na Aiven"
   type        = string
-  default     = "portal-dados-banco-master"
 }
 
 variable "aiven_service_name" {
-  description = "Nome do serviço PostgreSQL na Aiven"
+  description = "Nome do servico PostgreSQL na Aiven (equipe-05-pg)"
   type        = string
-  default     = "equipe-05-pg"
 }
