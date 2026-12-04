@@ -2,8 +2,8 @@
 
 Aplicação web CRUD construída em Python/Flask para catalogar e monitorar recursos de **Dados Abertos do Banco Master S.A.** (CNPJ `33.923.798/0001-00`), integrados ao conjunto oficial do Sistema Financeiro Nacional no Portal de Dados Abertos do Banco Central do Brasil (`ir-33923798000100`), rodando sobre **PostgreSQL gerenciado na Aiven (`equipe-05-pg`)** provisionado via **Terraform** e **GitHub Actions**.
 
-- **URL Pública (Render):** `https://<seu-servico>.onrender.com`
-- **Health Check:** `https://<seu-servico>.onrender.com/healthz`
+- **URL Pública (Render):** `https://portal-dados-banco-master.onrender.com`
+- **Health Check:** `https://portal-dados-banco-master.onrender.com/healthz`
 
 ## Arquitetura e Fluxo de Segredos
 
